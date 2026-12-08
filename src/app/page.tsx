@@ -95,22 +95,22 @@ export default function HomePage() {
             {/* CTA ボタン群 */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-end">
               <a
-                href="#trailer"
+                href="#register"
                 className="btn-primary inline-block px-7 py-3.5 bg-crimson-700 hover:bg-crimson-600 text-white font-bold tracking-[0.2em] text-sm border border-crimson-600 transition-colors shadow-lg shadow-crimson-900/50"
+              >
+                第1話の公開通知を受け取る
+              </a>
+              <a
+                href="#trailer"
+                className="inline-block px-7 py-3.5 border border-gold-500/60 text-gold-400 hover:bg-gold-600/10 hover:border-gold-400 font-bold tracking-[0.2em] text-sm transition-colors"
               >
                 {HERO_CONTENT.cta_trailer}
               </a>
               <a
                 href="/episodes/ep01"
-                className="inline-block px-7 py-3.5 border border-gold-500/60 text-gold-400 hover:bg-gold-600/10 hover:border-gold-400 font-bold tracking-[0.2em] text-sm transition-colors"
-              >
-                {HERO_CONTENT.cta_ep1}
-              </a>
-              <a
-                href="/characters"
                 className="inline-block px-7 py-3.5 border border-stone-600/60 text-stone-400 hover:border-stone-500 hover:text-stone-300 font-bold tracking-[0.2em] text-sm transition-colors"
               >
-                {HERO_CONTENT.cta_characters}
+                {HERO_CONTENT.cta_ep1}
               </a>
             </div>
           </div>
@@ -149,13 +149,13 @@ export default function HomePage() {
 
           {/* メインコピー */}
           <h2 className="text-white text-2xl sm:text-3xl md:text-4xl font-bold text-ja tracking-wider leading-snug mb-3">
-            配信情報
+            第1話の公開通知を受け取る
           </h2>
           <p className="text-crimson-400 text-sm md:text-base font-bold tracking-widest mb-2 text-ja">
-            本編の公開情報は決まり次第お知らせします
+            第1話の本編はまだ公開していません
           </p>
           <p className="text-stone-400 text-sm text-ja leading-relaxed mb-8 max-w-xl mx-auto">
-            配信に関するお知らせをメールで受け取れます。
+            公開日や視聴方法が決まり次第、ご登録のメールアドレスへお知らせします。
           </p>
 
           {/* 登録フォーム */}
@@ -200,11 +200,17 @@ export default function HomePage() {
             {TRAILER_CONTENT.text_line2}
           </p>
 
-          <VideoEmbed
-            youtubeId={VIDEO_CONFIG.trailer_youtube_id}
-            localSrc={VIDEO_CONFIG.trailer_local_src}
-            comingSoonText={TRAILER_CONTENT.coming_soon}
-          />
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
+            <article className="min-w-0 overflow-hidden border border-gold-600/30 bg-ink-900">
+              <VideoEmbed localSrc="/video/trailer-60s.mp4" posterSrc="/video/trailer-60s.webp" ariaLabel="公式予告編 60秒" />
+              <h3 className="px-4 py-3 text-gold-400 font-bold text-ja">公式予告編 <span className="ml-2 text-xs font-normal text-stone-400">60秒</span></h3>
+            </article>
+            <article className="min-w-0 overflow-hidden border border-stone-800 bg-ink-900">
+              <VideoEmbed youtubeId={VIDEO_CONFIG.trailer_youtube_id} localSrc={VIDEO_CONFIG.trailer_local_src} posterSrc="/stills/s1.jpg" ariaLabel="ショート予告 30秒" comingSoonText={TRAILER_CONTENT.coming_soon} />
+              <h3 className="px-4 py-3 text-gold-400 font-bold text-ja">ショート予告 <span className="ml-2 text-xs font-normal text-stone-400">30秒</span></h3>
+            </article>
+          </div>
+          <a className="mt-6 inline-block border border-gold-500/60 px-6 py-3 text-sm font-bold text-gold-400 hover:bg-gold-600/10" href="#register">第1話の公開通知を受け取る</a>
         </div>
       </section>
 

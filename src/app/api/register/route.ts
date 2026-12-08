@@ -3,8 +3,10 @@ import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 
 function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
+
+const received = { ok: true, message: "配信のお知らせへの登録を受け付けました。" };
 
 async function sendConfirmationEmail(email: string) {
   const resend = new Resend(process.env.RESEND_API_KEY);
@@ -53,7 +55,7 @@ async function sendConfirmationEmail(email: string) {
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
 
   if (!email || !isValidEmail(email)) {
     return NextResponse.json({ error: "有効なメールアドレスを入力してください" }, { status: 400 });
@@ -75,7 +77,7 @@ export async function POST(req: NextRequest) {
 
   if (error) {
     if (error.code === "23505") {
-      return NextResponse.json({ already: true, message: "このメールアドレスはすでに登録済みです。" }, { status: 200 });
+      return NextResponse.json(received, { status: 200 });
     }
     console.error("Supabase insert error:", error);
     return NextResponse.json({ error: "登録に失敗しました。しばらくしてから再度お試しください。" }, { status: 500 });
@@ -84,5 +86,5 @@ export async function POST(req: NextRequest) {
   // 確認メール送信（失敗しても登録自体は成功扱い）
   sendConfirmationEmail(email).catch((e) => console.error("Resend error:", e));
 
-  return NextResponse.json({ ok: true, message: "配信のお知らせへの登録が完了しました。" }, { status: 200 });
+  return NextResponse.json(received, { status: 200 });
 }

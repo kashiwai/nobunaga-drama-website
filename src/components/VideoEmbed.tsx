@@ -5,6 +5,7 @@ interface VideoEmbedProps {
   youtubeId?: string | null;
   localSrc?: string | null;
   posterSrc?: string | null;
+  ariaLabel?: string;
   comingSoonText?: string;
 }
 
@@ -12,6 +13,7 @@ export function VideoEmbed({
   youtubeId,
   localSrc,
   posterSrc,
+  ariaLabel = "予告編",
   comingSoonText = "OFFICIAL TRAILER / COMING SOON",
 }: VideoEmbedProps) {
   const [ytPlaying, setYtPlaying] = useState(false);
@@ -27,7 +29,7 @@ export function VideoEmbed({
           <button
             onClick={() => setYtPlaying(true)}
             className="absolute inset-0 w-full h-full group"
-            aria-label="予告編を再生"
+            aria-label={`${ariaLabel}を再生`}
           >
             <img src={thumbUrl} alt="予告編" className="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(0,0,0,0.3)_0%,_rgba(0,0,0,0.65)_100%)]" />
@@ -36,6 +38,7 @@ export function VideoEmbed({
         ) : (
           <iframe
             src={embedUrl}
+            title={ariaLabel}
             className="absolute inset-0 w-full h-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -52,6 +55,7 @@ export function VideoEmbed({
         <video
           ref={videoRef}
           src={localSrc}
+          aria-label={ariaLabel}
           poster={posterSrc ?? undefined}
           controls
           playsInline

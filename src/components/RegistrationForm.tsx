@@ -49,10 +49,10 @@ export function RegistrationForm({ compact = false }: RegistrationFormProps) {
 
   if (status === "success") {
     return (
-      <div className={`text-center ${compact ? "py-2" : "py-6"}`}>
+      <div role="status" aria-live="polite" className={`text-center ${compact ? "py-2" : "py-6"}`}>
         <div className="text-gold-400 text-2xl mb-3">✦</div>
         <p className="text-gold-400 font-bold tracking-wider text-ja text-sm md:text-base mb-1">
-          登録が完了しました
+          配信のお知らせへの登録を受け付けました
         </p>
         <p className="text-stone-400 text-xs tracking-wide text-ja">
           配信に関するお知らせを、ご登録のメールアドレスへお送りします。
@@ -76,6 +76,10 @@ export function RegistrationForm({ compact = false }: RegistrationFormProps) {
         <input
           ref={inputRef}
           type="email"
+          name="email"
+          autoComplete="email"
+          aria-label="メールアドレス"
+          maxLength={254}
           value={email}
           onChange={(e) => { setEmail(e.target.value); setStatus("idle"); }}
           placeholder="your@email.com"
@@ -102,21 +106,19 @@ export function RegistrationForm({ compact = false }: RegistrationFormProps) {
               : "bg-crimson-700 hover:bg-crimson-600 border-crimson-600 text-white shadow-lg shadow-crimson-900/30"}
           `}
         >
-          {status === "loading" ? "登録中..." : "配信登録"}
+          {status === "loading" ? "登録中..." : "配信のお知らせに登録"}
         </button>
       </div>
 
       {status === "error" && (
-        <p className="text-crimson-400 text-xs mt-2 tracking-wide text-center sm:text-left">
+        <p role="alert" className="text-crimson-400 text-xs mt-2 tracking-wide text-center sm:text-left">
           {message}
         </p>
       )}
 
-      {!compact && (
-        <p className="text-stone-700 text-[11px] mt-3 text-center tracking-wide">
-          メールアドレスのみ取得。スパム送信・第三者提供は一切行いません。
-        </p>
-      )}
+      <p className="text-stone-400 text-xs mt-3 text-center leading-relaxed">
+        ご登録のメールアドレスは、本作の配信・公開情報のお知らせに使用します。
+      </p>
     </form>
   );
 }

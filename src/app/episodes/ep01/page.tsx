@@ -49,8 +49,11 @@ export default function Episode01Page() {
         </div>
 
         <section aria-label="公開情報" className="mb-10 p-6 border border-crimson-900/50">
-          <p className="text-stone-300 text-sm text-ja mb-4">本編の公開情報は決まり次第お知らせします。</p>
-          <a href="/#trailer" className="inline-block text-gold-400 hover:text-gold-300 underline underline-offset-4">公式予告を見る</a>
+          <p className="text-stone-300 text-sm text-ja mb-4">第1話の本編はまだ公開していません。公開日や視聴方法は、決まり次第メールでお知らせします。</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="/#register" className="inline-block border border-crimson-600 bg-crimson-700 px-4 py-2 text-sm font-bold text-white hover:bg-crimson-600">第1話の公開通知を受け取る</a>
+            <a href="/#trailer" className="inline-block text-sm text-gold-400 hover:text-gold-300 underline underline-offset-4">公式予告を見る</a>
+          </div>
         </section>
 
         {/* あらすじ */}
