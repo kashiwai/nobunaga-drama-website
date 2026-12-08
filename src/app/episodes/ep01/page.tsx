@@ -35,11 +35,10 @@ export default function Episode01Page() {
         </div>
 
         {/* メタ情報 */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-10">
           {[
             { label: "カット数", value: `${ep.cut_count}カット` },
-            { label: "総尺",    value: `${minutes}分${seconds}秒` },
-            { label: "目標尺",  value: `${Math.floor(ep.duration_target_sec / 60)}分` },
+            { label: "構成上の尺",    value: `${minutes}分${seconds}秒` },
             { label: "シーン数", value: `${ep.scenes.length}シーン` },
           ].map((item) => (
             <div key={item.label} className="border border-stone-800 p-4 text-center">
@@ -48,6 +47,11 @@ export default function Episode01Page() {
             </div>
           ))}
         </div>
+
+        <section aria-label="公開情報" className="mb-10 p-6 border border-crimson-900/50">
+          <p className="text-stone-300 text-sm text-ja mb-4">本編の公開情報は決まり次第お知らせします。</p>
+          <a href="/#trailer" className="inline-block text-gold-400 hover:text-gold-300 underline underline-offset-4">公式予告を見る</a>
+        </section>
 
         {/* あらすじ */}
         <div className="mb-10 p-6 border border-crimson-900/50 bg-crimson-950/20">

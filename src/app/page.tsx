@@ -95,16 +95,16 @@ export default function HomePage() {
             {/* CTA ボタン群 */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-end">
               <a
-                href="/episodes/ep01"
+                href="#trailer"
                 className="btn-primary inline-block px-7 py-3.5 bg-crimson-700 hover:bg-crimson-600 text-white font-bold tracking-[0.2em] text-sm border border-crimson-600 transition-colors shadow-lg shadow-crimson-900/50"
               >
-                {HERO_CONTENT.cta_ep1}
+                {HERO_CONTENT.cta_trailer}
               </a>
               <a
-                href="#trailer"
+                href="/episodes/ep01"
                 className="inline-block px-7 py-3.5 border border-gold-500/60 text-gold-400 hover:bg-gold-600/10 hover:border-gold-400 font-bold tracking-[0.2em] text-sm transition-colors"
               >
-                {HERO_CONTENT.cta_trailer}
+                {HERO_CONTENT.cta_ep1}
               </a>
               <a
                 href="/characters"
@@ -149,14 +149,13 @@ export default function HomePage() {
 
           {/* メインコピー */}
           <h2 className="text-white text-2xl sm:text-3xl md:text-4xl font-bold text-ja tracking-wider leading-snug mb-3">
-            完全無料 — 全24話 配信予定
+            配信情報
           </h2>
           <p className="text-crimson-400 text-sm md:text-base font-bold tracking-widest mb-2 text-ja">
-            2025年6月末より順次配信開始
+            本編の公開情報は決まり次第お知らせします
           </p>
           <p className="text-stone-400 text-sm text-ja leading-relaxed mb-8 max-w-xl mx-auto">
-            登録者限定で各話の視聴URLをメールでお届けします。<br className="hidden sm:block" />
-            メールアドレスを登録するだけで、無料で全話視聴できます。
+            配信に関するお知らせをメールで受け取れます。
           </p>
 
           {/* 登録フォーム */}
@@ -167,8 +166,8 @@ export default function HomePage() {
           {/* 特典説明 */}
           <div className="grid grid-cols-3 gap-4 max-w-md mx-auto mt-8">
             {[
-              { icon: "✦", text: "完全無料" },
-              { icon: "◎", text: "全24話" },
+              { icon: "✦", text: "AI実写ドラマ" },
+              { icon: "◎", text: "作品情報" },
               { icon: "▶", text: "メール通知" },
             ].map((item) => (
               <div key={item.text} className="text-center">
@@ -299,7 +298,7 @@ export default function HomePage() {
               {EPISODE1_CONTENT.cta}
             </a>
             <span className="text-stone-600 text-xs tracking-wide">
-              全{ep01.cut_count}カット / 約{Math.round(ep01.duration_target_sec / 60)}分
+              構成資料：全{ep01.cut_count}カット / 約{Math.round(ep01.scenes.reduce((sum, scene) => sum + scene.duration_sec, 0) / 60)}分
             </span>
           </div>
         </div>
@@ -555,7 +554,7 @@ export default function HomePage() {
               <span className="text-crimson-500 text-[10px] tracking-[0.5em] uppercase">配信登録</span>
             </div>
             <p className="text-stone-400 text-xs text-ja mb-4 tracking-wide">
-              メールアドレスを登録すると、各話の視聴URLが届きます。
+              配信に関するお知らせをメールで受け取れます。
             </p>
             <RegistrationForm compact />
           </div>

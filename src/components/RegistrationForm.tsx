@@ -55,7 +55,7 @@ export function RegistrationForm({ compact = false }: RegistrationFormProps) {
           登録が完了しました
         </p>
         <p className="text-stone-400 text-xs tracking-wide text-ja">
-          配信開始時に、ご登録のメールアドレスへ視聴URLをお送りします。
+          配信に関するお知らせを、ご登録のメールアドレスへお送りします。
         </p>
       </div>
     );

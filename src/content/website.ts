@@ -32,7 +32,7 @@ export const HERO_CONTENT = {
   copy_line1: "本能寺で終わったはずの天下布武は、",
   copy_line2: "300年前の草原で、世界帝国となった。",
   copy_en: "What ended at Honnoji became a world empire — three centuries earlier, on the steppe.",
-  cta_ep1: "第1話を見る",
+  cta_ep1: "第1話の紹介",
   cta_trailer: "公式予告を見る",
   cta_characters: "キャラクターを見る",
 };
@@ -65,7 +65,7 @@ export const EPISODE1_CONTENT = {
   number: "第一話",
   heading: "本能寺、燃ゆ。草原、目覚む。",
   synopsis: "本能寺の炎の中、信長は謎の声に導かれ、時空の裂け目へ飲み込まれる。目覚めた先は、雪と風が支配するモンゴル高原。そこで彼は、若き草原の戦士テムジンと出会う。",
-  cta: "第1話を見る",
+  cta: "第1話の紹介",
 };
 
 // Characters セクション

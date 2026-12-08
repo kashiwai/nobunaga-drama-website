@@ -278,7 +278,7 @@ export default function WorldPage() {
             href="/episodes/ep01"
             className="inline-block px-8 py-3 bg-crimson-700 hover:bg-crimson-600 text-white text-sm font-bold tracking-widest transition-colors"
           >
-            第1話を見る
+            第1話の紹介
           </a>
           <a
             href="/characters"

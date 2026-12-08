@@ -29,12 +29,12 @@ async function sendConfirmationEmail(email: string) {
     <div style="border-top:1px solid #2a2020;border-bottom:1px solid #2a2020;padding:28px 0;margin-bottom:28px;">
       <p style="color:#d4d0c8;font-size:15px;line-height:1.9;margin:0;">
         配信事前登録が完了しました。<br>
-        2025年6月末の配信開始時に、本メールアドレスへ視聴URLをお送りします。
+        配信に関するお知らせを、ご登録のメールアドレスへお送りします。
       </p>
     </div>
 
     <div style="background:#120e18;border:1px solid #1e1830;padding:20px 24px;margin-bottom:28px;">
-      <p style="color:#b8860b;font-size:11px;letter-spacing:0.3em;margin:0 0 10px;">全24話 SF歴史ミステリードラマ</p>
+      <p style="color:#b8860b;font-size:11px;letter-spacing:0.3em;margin:0 0 10px;">AI実写 歴史ミステリードラマ</p>
       <p style="color:#a09890;font-size:13px;line-height:1.8;margin:0;">
         本能寺で炎に消えた織田信長が、謎の転移によってモンゴル高原へ。<br>
         若きテムジンとの邂逅が、歴史を塗り替える。
@@ -84,5 +84,5 @@ export async function POST(req: NextRequest) {
   // 確認メール送信（失敗しても登録自体は成功扱い）
   sendConfirmationEmail(email).catch((e) => console.error("Resend error:", e));
 
-  return NextResponse.json({ ok: true, message: "登録が完了しました！配信開始時にご連絡します。" }, { status: 200 });
+  return NextResponse.json({ ok: true, message: "配信のお知らせへの登録が完了しました。" }, { status: 200 });
 }
