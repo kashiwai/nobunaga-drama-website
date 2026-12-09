@@ -23,7 +23,7 @@ export const SNS_CONFIG = {
   tiktok: null as string | null,
   twitter: null as string | null,
   instagram: null as string | null,
-  contact_email: "contact@nobunaga-drama.jp",
+  contact_email: "info@nobunaga-movie.com",
 };
 
 // Hero セクション
